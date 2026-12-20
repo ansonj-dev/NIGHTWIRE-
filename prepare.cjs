@@ -1,0 +1,6 @@
+const fs=require('fs')
+const {projectId,publishableKey,endpoint}=JSON.parse(fs.readFileSync('iuiu.config.json'))
+if(!projectId||!publishableKey||projectId==='proj_star_arena')throw Error('Create or link your own iuiu project first.')
+fs.writeFileSync('dist/config.js','window.cfg='+JSON.stringify({projectId,publishableKey,endpoint:endpoint||'https://11i.xyz'}))
+fs.copyFileSync('listing.json','iuiu.manifest.json')
+console.log('Configured Nightwire for '+projectId)

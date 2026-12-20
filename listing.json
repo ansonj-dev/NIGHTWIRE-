@@ -1,0 +1,32 @@
+{
+  "$schema": "https://11i.xyz/schemas/iuiu-manifest.v1.json",
+  "name": "Nightwire",
+  "shortName": "Nightwire",
+  "tagline": "One dead city. Five lines. Sixty seconds to reconnect everyone.",
+  "description": "Work the last switchboard in a blackout. Patch callers through by dragging wires, untangle scrambled numbers and work with friends to finish each other's calls. Rescue 18 conversations before dawn. Collect 12 tiny stories from a stranded ferry, a silent radio booth and the rooftops beyond. Includes an original ElevenLabs soundtrack.",
+  "controls": "Drag a ticket to its matching extension or tap each end. Keyboard: 1–5 then A S D F G. In co-op finish a partner's line for a relay bonus.",
+  "genre": "arcade",
+  "tags": [
+    "iuiu-jam",
+    "multiplayer",
+    "arcade",
+    "co-op",
+    "puzzle"
+  ],
+  "orientation": "any",
+  "ageRating": "everyone",
+  "themeColor": "#e65525",
+  "splashBgColor": "#191617",
+  "assets": {"icon":"icon.png","cover":"cover.png"},
+  "build": {
+    "dir": "./dist",
+    "entryFile": "index.html",
+    "uiMode": "custom",
+    "autoInjectSdk": false
+  },
+  "distribute": {
+    "channels": "all_enabled",
+    "runPreflight": true,
+    "autoDistribute": true
+  }
+}

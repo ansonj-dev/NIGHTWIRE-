@@ -1,0 +1,38 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Nightwire • Last Line in the City</title>
+<style>
+@font-face{font-family:b;src:url(b.woff2)}@font-face{font-family:m;src:url(m.woff2)}
+*{box-sizing:border-box;user-select:none;touch-action:none}
+body{margin:0;background:repeating-linear-gradient(92deg,#171516 0,#1e1a1b 4px,#191617 9px);display:grid;place-items:center;height:100dvh;color:#2b2421;font:14px m;overflow:hidden}
+main{position:relative;width:min(100vw,142dvh,1200px);height:min(100dvh,70.4vw,845px);background:linear-gradient(115deg,#eee2c4,#c5b497);border:5px outset #d8c9ad;border-radius:24px;box-shadow:0 18px 55px #000c;display:flex;flex-direction:column;gap:1.35%;padding:1.7%;container-type:inline-size}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between}
+header{height:8%}h1,h2,p{margin:0}h1{font:italic 4.45cqw/.95 b;letter-spacing:-.16cqw}i{color:#d94321}nav{gap:1cqw}
+button{cursor:pointer;color:inherit;background:linear-gradient(#fff5d8,#dfcfad);font:1.45cqw b;letter-spacing:.05em;border:1px solid #796b57;border-radius:.55cqw;padding:.66cqw 1.56cqw;box-shadow:0 .3cqw #817058,0 .45cqw .5cqw #392a222f}
+button:hover{filter:brightness(1.09)}button:active{transform:translateY(2px);box-shadow:none}
+.hot{background:linear-gradient(#ff7438,#e8441a);color:#fff6db;box-shadow:0 .32cqw #963313,0 .45cqw .5cqw #392a222f;border-color:#ae4019}
+#scene{position:relative;height:31%;border:.65cqw solid #292529;border-radius:1.5cqw;overflow:hidden;background:#211d31;box-shadow:0 2px #fff6}
+canvas{width:100%;height:100%;display:block}
+#intro,#message{position:absolute;inset:0;color:#fff6d9;background:linear-gradient(90deg,#161426ed,transparent 76%);padding:2cqw 3cqw}
+#intro h2{font:4.45cqw/1 b;letter-spacing:-.02em}#intro p{font:1.38cqw/1.5 m;margin:.8cqw 0 1.55cqw}
+#multi{color:#29212c}#intro button{font-size:1.85cqw;margin-right:1cqw;padding:.72cqw 2.5cqw}
+#message{display:flex;flex-direction:column;justify-content:center;font:1.32cqw m;color:#ffc27a}
+#message strong{font:3.2cqw/1.12 b;max-width:64%;color:#fff6da;margin-top:1cqw}
+#meter{display:flex;justify-content:space-between;align-items:center;height:7%;gap:1.3cqw;font:1.52cqw b;letter-spacing:.06em}
+#meter span{background:#2b2626;color:#ffb450;padding:.24cqw .9cqw;border:2px inset #5a4b3b;font:1.8cqw m;text-shadow:0 0 9px #f705;border-radius:.4cqw;margin-left:.4cqw}
+#strip{flex:1;height:47%;background:repeating-linear-gradient(90deg,#352f28 0 3%,transparent 3% 4.3%);opacity:.75}
+#bay{height:44%;border:.52cqw solid #594f43;background:repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 3px),linear-gradient(120deg,#39383a,#202125);border-radius:1cqw;position:relative;box-shadow:inset 0 3px 10px #000b,0 2px #fff8}
+footer{font:1.25cqw m;height:4%}#tip{flex:1;text-align:center}
+[hidden]{display:none!important}
+dialog{width:min(480px,94vw);background:#eadcbf;color:#251e1e;border:5px double #6d5844;border-radius:12px;text-align:center;box-shadow:0 12px 60px #0009;padding:24px;touch-action:pan-y;max-height:94dvh}
+dialog::backdrop{background:#100d1bc7}dialog *{touch-action:pan-y}dialog button{font-size:18px;padding:9px 16px;margin:6px}dialog h2{font:34px b}dialog p{margin:15px 0;line-height:1.55;font-size:14px}
+#toast{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);background:#fcdb93;color:#201b23;padding:10px 18px;border-radius:8px;text-align:center;pointer-events:none}
+@media(max-aspect-ratio:1/1){main{height:min(100dvh,190vw);width:100vw;padding:3%;gap:1.7%;border-radius:15px}header{height:6%}h1{font-size:7.1cqw}button{font-size:3.2cqw;padding:1.3cqw 1.9cqw}#scene{height:29%}#intro,#message{padding:4cqw;background:linear-gradient(90deg,#151429e3,transparent)}#intro h2{font-size:7cqw}#intro p{font-size:3cqw;margin:2cqw 0}#intro button{font-size:4cqw;padding:1.2cqw 3cqw}#message{font-size:3cqw}#message strong{font-size:5.5cqw;max-width:90%}#meter{font-size:3.2cqw}#meter span{font-size:3.7cqw}#strip{display:none}#bay{height:45%}footer{font-size:2.8cqw}#tip{padding:0 2cqw}}
+</style>
+<main>
+<header><h1><i>///</i> NIGHTWIRE</h1><nav><button id=log>ARCHIVE</button><button id=board>SCORES</button><button id=sound>♪ ON</button></nav></header>
+<div id=scene><canvas id=sky></canvas><div id=intro><h2>LAST LINE IN THE CITY</h2><p>A blackout. One switchboard.<br>Keep the city talking until dawn.</p><button class=hot id=play>▶ START SHIFT</button><button id=multi>CO-OP</button></div><div id=message hidden><div id=caption></div><strong id=voice></strong></div></div>
+<div id=meter><div>TIME <span id=time>60</span></div><div>CALLS <span id=calls>00</span></div><div id=strip></div><div>CHAIN <span id=chain>×1</span></div><div>PTS <span id=pts>0000</span></div></div>
+<div id=bay><canvas id=patch aria-label="Patch calls by dragging an incoming plug to its matching extension. Keyboard keys 1 to 5 and A S D F G."></canvas></div>
+<footer><button id=help>HOW TO</button><div id=tip>Drag a cable to the matching number to begin</div><button id=action>2P LOCAL</button></footer>
+<div hidden id=toast></div>
+</main><dialog id=modal></dialog>
+<script src=config.js></script><script src=sdk.js></script><script src=game.js></script></html>
